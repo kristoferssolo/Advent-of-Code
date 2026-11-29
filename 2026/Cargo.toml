@@ -1,0 +1,36 @@
+[workspace]
+members = ["day-*"]
+default-members = ["day-*"]
+resolver = "2"
+
+[workspace.dependencies]
+divan = "0.1"
+glam = "0.34"
+itertools = "0.15"
+nom = "8.0"
+nom_locate = "5.0"
+rayon = "1.12"
+rstest = "0.29"
+rstest_reuse = "0.7"
+thiserror = "2.0"
+tracing = "0.1"
+
+[workspace.dependencies.miette]
+version = "7.6"
+features = ["fancy"]
+
+[workspace.dependencies.test-log]
+version = "0.2"
+features = ["trace"]
+default-features = false
+
+[workspace.dependencies.tracing-subscriber]
+version = "0.3"
+features = [
+    "fmt",
+    "env-filter",
+]
+
+[workspace.lints.clippy]
+nursery = "warn"
+pedantic = "warn"
