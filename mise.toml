@@ -1,0 +1,5 @@
+[tools]
+just = "1.59.0"
+cargo-nextest = "0.9.152"
+"github:cargo-generate/cargo-generate" = "0.26.0"
+"github:watchexec/cargo-watch" = "8.5.3"

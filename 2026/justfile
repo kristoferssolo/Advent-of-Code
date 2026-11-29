@@ -1,3 +1,13 @@
+# Recipes need the tools pinned in ../mise.toml first on PATH: activate mise
+# (https://mise.jdx.dev/getting-started.html#activate-mise) or run
+# `mise exec -- just <recipe>`
+
+# Install the Rust toolchains and the tools pinned in ../mise.toml
+setup:
+    rustup toolchain install
+    rustup toolchain install nightly --profile minimal
+    mise install --locked
+
 # Use `just work day-01 part1` to work on the specific binary for a specific day's problems
 watch day part:
     cargo watch -w {{day}} -x "check -p {{day}}" -s "just test {{day}} {{part}}" -s "just lint {{day}}"
