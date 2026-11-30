@@ -19,6 +19,11 @@ checksum_source = "mise-versions"
 url = "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.152/cargo-nextest-0.9.152-universal-apple-darwin.tar.gz"
 url_api = "https://api.github.com/repos/nextest-rs/nextest/releases/assets/745423352"
 
+[[tools."cargo:bacon"]]
+version = "3.26.0"
+backend = "cargo:bacon"
+specifiers = ["3.26.0"]
+
 [[tools."github:cargo-generate/cargo-generate"]]
 version = "0.26.0"
 backend = "github:cargo-generate/cargo-generate"

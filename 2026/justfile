@@ -1,16 +1,11 @@
-# Recipes need the tools pinned in ../mise.toml first on PATH: activate mise
-# (https://mise.jdx.dev/getting-started.html#activate-mise) or run
-# `mise exec -- just <recipe>`
+alias b := bench
+alias t := test
+alias w := watch
 
-# Install the Rust toolchains and the tools pinned in ../mise.toml
-setup:
-    rustup toolchain install
-    rustup toolchain install nightly --profile minimal
-    mise install --locked
-
-# Use `just work day-01 part1` to work on the specific binary for a specific day's problems
+# Use `just watch day-01 part1` to rerun a day's part1 tests on change
+# (jobs in bacon.toml). Press `c` for clippy, `?` for all shortcuts
 watch day part:
-    cargo watch -w {{day}} -x "check -p {{day}}" -s "just test {{day}} {{part}}" -s "just lint {{day}}"
+    bacon {{part}} {{day}}
 
 lint day:
     cargo clippy -p {{day}}
@@ -29,19 +24,27 @@ create day:
     cargo generate --path ./daily-template --name {{day}}
     just get-input {{day}}
 
-# You can find SESSION by using Chrome tools:
-# 1) Go to https://adventofcode.com/2022/day/1/input
-# 2) right-click -> inspect -> click the "Application" tab.
-# 3) Refresh
-# 5) Click https://adventofcode.com under "Cookies"
-# 6) Grab the value for session. Fill it into your .env file
-#
-# example .env:
+# get-input reads SESSION, your adventofcode.com session cookie, from .env:
+# 1) Log in at https://adventofcode.com
+# 2) Open dev tools -> Application -> Cookies -> https://adventofcode.com
+# 3) Copy the value of `session` into .env:
 #
 # ```
 # SESSION=PASTE_COOKIE_VALUE_HERE
 # ```
 #
-# get the input for a day's puzzle
-get-input day:
-    ./scripts/get-aoc-input.rs --day {{day}} --current-working-directory {{justfile_directory()}}
+# get the input for a day's puzzle, skipping it if already fetched; pass `--force` to refetch
+get-input day *flags:
+    cargo run -q -p get-input -- --day {{day}} --current-working-directory {{justfile_directory()}} {{flags}}
+
+# Recipes need the pinned tools first on PATH: activate mise
+# (https://mise.jdx.dev/getting-started.html#activate-mise) or run
+# `mise exec -- just <recipe>`
+
+# mise builds cargo tools outside the checkout, where rust-toolchain.toml does not apply,
+# so RUSTUP_TOOLCHAIN passes the repository toolchain to them.
+# Install the Rust toolchain and the tools pinned in mise.toml
+[group("maintenance")]
+setup:
+    rustup toolchain install
+    toolchain="$(rustup show active-toolchain)"; RUSTUP_TOOLCHAIN="${toolchain%% *}" mise install
