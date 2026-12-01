@@ -8,3 +8,7 @@ analyzer = "nextest"
 command = ["cargo", "nextest", "run", "--hide-progress-bar", "--failure-output", "final", "--success-output", "final", "part2"]
 need_stdout = true
 analyzer = "nextest"
+
+[keybindings]
+1 = "job:part1"
+2 = "job:part2"
