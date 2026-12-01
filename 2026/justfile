@@ -1,4 +1,5 @@
 alias b := bench
+alias c := create
 alias t := test
 alias w := watch
 
@@ -19,12 +20,7 @@ bench-all:
 bench day:
     cargo bench --bench {{day}}-bench > {{day}}/bench.txt
 
-# create the directory for a new day's puzzle and fetch the input
-create day:
-    cargo generate --path ./daily-template --name {{day}}
-    just get-input {{day}}
-
-# get-input reads SESSION, your adventofcode.com session cookie, from .env:
+# create reads SESSION, your adventofcode.com session cookie, from .env:
 # 1) Log in at https://adventofcode.com
 # 2) Open dev tools -> Application -> Cookies -> https://adventofcode.com
 # 3) Copy the value of `session` into .env:
@@ -33,9 +29,22 @@ create day:
 # SESSION=PASTE_COOKIE_VALUE_HERE
 # ```
 #
-# get the input for a day's puzzle, skipping it if already fetched; pass `--force` to refetch
-get-input day *flags:
-    cargo run -q -p get-input -- --day {{day}} --current-working-directory {{justfile_directory()}} {{flags}}
+# Use `just create 1` or `just create day-01`. Existing days and inputs are kept;
+# pass `--force` to refetch the input
+# create a day from the template and fetch its input
+create day *flags:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    day_number="{{trim_start_match(day, "day-")}}"
+    if [[ ! "$day_number" =~ ^[0-9]+$ ]]; then
+        echo "day \`{{day}}\` must be a number such as \`1\` or \`day-01\`" >&2
+        exit 1
+    fi
+    day_name="$(printf "day-%02d" "$((10#$day_number))")"
+    if [[ ! -d "$day_name" ]]; then
+        cargo generate --path ./daily-template --name "$day_name" --no-workspace
+    fi
+    cargo run -q -p get-input -- --day "$day_name" --current-working-directory "{{justfile_directory()}}" {{flags}}
 
 # Recipes need the pinned tools first on PATH: activate mise
 # (https://mise.jdx.dev/getting-started.html#activate-mise) or run
