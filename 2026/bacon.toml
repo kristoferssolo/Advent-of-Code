@@ -1,10 +1,10 @@
 # One job per part, since job commands can't take variables. Run with `just watch day-01 part1`
 [jobs.part1]
-command = ["cargo", "nextest", "run", "--hide-progress-bar", "--failure-output", "final", "part1"]
+command = ["cargo", "nextest", "run", "--hide-progress-bar", "--failure-output", "final", "--success-output", "final", "part1"]
 need_stdout = true
 analyzer = "nextest"
 
 [jobs.part2]
-command = ["cargo", "nextest", "run", "--hide-progress-bar", "--failure-output", "final", "part2"]
+command = ["cargo", "nextest", "run", "--hide-progress-bar", "--failure-output", "final", "--success-output", "final", "part2"]
 need_stdout = true
 analyzer = "nextest"
