@@ -31,6 +31,17 @@ impl FromStr for ContainerId {
 #[derive(Debug, Clone)]
 struct Containers(Vec<ContainerId>);
 
+impl Containers {
+    fn counts(&self) -> Vec<u32> {
+        let len = self.0.iter().map(|id| id.0 + 1).max().unwrap_or(0);
+        let mut counts = vec![0; len];
+        for id in &self.0 {
+            counts[id.0] += 1;
+        }
+        counts
+    }
+}
+
 impl FromStr for Containers {
     type Err = ParseError;
     fn from_str(s: &str) -> Result<Self, Self::Err> {
@@ -41,16 +52,18 @@ impl FromStr for Containers {
     }
 }
 
-#[tracing::instrument]
+#[tracing::instrument(skip(input))]
 pub fn process(input: &str) -> miette::Result<usize> {
     let containers = Containers::from_str(input)?;
-    let counter = containers.0.iter().map(|id| id.0).counts();
-    let sum = counter
+    let product = containers
+        .counts()
         .into_iter()
+        .enumerate()
+        .filter(|&(_, count)| count > 0)
         .k_largest_by_key(3, |&(id, count)| (count, Reverse(id)))
         .map(|(id, _)| id)
         .product();
-    Ok(sum)
+    Ok(product)
 }
 
 #[cfg(test)]
