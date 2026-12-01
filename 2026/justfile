@@ -1,5 +1,6 @@
 alias b := bench
 alias c := create
+alias r := run
 alias t := test
 alias w := watch
 
@@ -13,6 +14,10 @@ lint day:
 
 test day part:
     cargo nextest run -p {{day}} {{part}}
+
+# Use `just run day-01 part1` to print a part's answer for its input
+run day part:
+    cargo run -q --release -p {{day}} --bin {{part}}
 
 bench-all:
     cargo bench -q > benchmarks.txt

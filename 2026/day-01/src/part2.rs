@@ -1,6 +1,56 @@
+use itertools::Itertools;
+use miette::Diagnostic;
+use std::{cmp::Reverse, num::ParseIntError, str::FromStr};
+use thiserror::Error;
+
+#[derive(Debug, Error, Diagnostic)]
+enum ParseError {
+    #[error("invalid container id {line:?}")]
+    InvalidContainerId {
+        line: String,
+        #[source]
+        source: ParseIntError,
+    },
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+struct ContainerId(usize);
+
+impl FromStr for ContainerId {
+    type Err = ParseError;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        s.parse::<usize>()
+            .map(Self)
+            .map_err(|source| ParseError::InvalidContainerId {
+                line: s.to_owned(),
+                source,
+            })
+    }
+}
+
+#[derive(Debug, Clone)]
+struct Containers(Vec<ContainerId>);
+
+impl FromStr for Containers {
+    type Err = ParseError;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        s.lines()
+            .map(str::parse)
+            .collect::<Result<_, _>>()
+            .map(Self)
+    }
+}
+
 #[tracing::instrument]
 pub fn process(input: &str) -> miette::Result<usize> {
-    todo!("day xx - part 2");
+    let containers = Containers::from_str(input)?;
+    let counter = containers.0.iter().map(|id| id.0).counts();
+    let sum = counter
+        .into_iter()
+        .k_smallest_by_key(3, |&(id, count)| (count, Reverse(id)))
+        .map(|(id, _)| id)
+        .product();
+    Ok(sum)
 }
 
 #[cfg(test)]
@@ -10,9 +60,31 @@ mod tests {
     use rstest::rstest;
 
     #[rstest]
-    #[case("", 0)]
+    #[case(
+        "57
+57
+55
+57
+76
+78
+57
+45
+43
+78
+43
+76
+43
+78
+57
+45
+57
+76
+43
+43
+76",
+        193_050
+    )]
     fn test_process(#[case] input: &str, #[case] expected: usize) {
-        todo!("haven't built test yet");
         assert_ok_eq!(process(input), expected);
     }
 }
