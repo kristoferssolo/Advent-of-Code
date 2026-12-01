@@ -1,4 +1,4 @@
-#[tracing::instrument]
+#[tracing::instrument(skip(input))]
 pub fn process(input: &str) -> miette::Result<usize> {
     todo!("day xx - part 1");
 }
