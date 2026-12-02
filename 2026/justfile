@@ -4,6 +4,9 @@ alias r := run
 alias t := test
 alias w := watch
 
+default:
+    just --list
+
 # Use `just watch day-01 part1` to rerun a day's part1 tests on change
 # (jobs in bacon.toml). Press `1`/`2` to switch parts, `c` for clippy, `?` for all shortcuts
 watch day part:
