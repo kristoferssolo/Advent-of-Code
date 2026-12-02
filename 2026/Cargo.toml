@@ -17,6 +17,7 @@ rayon = "1.12"
 reqwest = { version = "0.13", features = ["blocking"] }
 rstest = "0.29"
 rstest_reuse = "0.7"
+strum = { version = "0.28", features = ["derive"] }
 test-log = { version = "0.2", features = ["trace"], default-features = false }
 thiserror = "2.0"
 tracing = "0.1"

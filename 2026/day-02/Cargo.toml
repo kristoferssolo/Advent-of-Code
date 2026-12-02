@@ -12,6 +12,7 @@ tracing.workspace = true
 tracing-subscriber.workspace = true
 miette.workspace = true
 thiserror.workspace = true
+strum.workspace = true
 
 [dev-dependencies]
 claims.workspace = true

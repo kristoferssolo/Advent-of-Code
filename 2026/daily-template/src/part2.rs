@@ -12,7 +12,6 @@ mod tests {
     #[rstest]
     #[case("", 0)]
     fn test_process(#[case] input: &str, #[case] expected: usize) {
-        todo!("haven't built test yet");
         assert_ok_eq!(process(input), expected);
     }
 }
