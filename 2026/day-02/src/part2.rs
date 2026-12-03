@@ -1,90 +1,83 @@
+use itertools::Itertools;
 use miette::Diagnostic;
 use std::{cmp::Reverse, str::FromStr};
-use strum::{EnumIter, EnumString, VariantArray};
 use thiserror::Error;
 
 #[derive(Debug, Error, Diagnostic)]
 enum ParseError {
     #[error("invalid color char {ch:?}")]
-    InvalidColorChar {
-        ch: char,
-        #[source]
-        source: strum::ParseError,
-    },
+    InvalidColorChar { ch: char },
 }
 
-#[derive(
-    Debug, Clone, Copy, PartialEq, Eq, EnumIter, VariantArray, EnumString, Default, PartialOrd, Ord,
-)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Waypoint {
-    #[default]
-    #[strum(serialize = "r")]
     Red,
-    #[strum(serialize = "o")]
     Orange,
-    #[strum(serialize = "y")]
     Yellow,
-    #[strum(serialize = "g")]
     Green,
-    #[strum(serialize = "b")]
     Blue,
-    #[strum(serialize = "v")]
     Violet,
 }
 
 impl Waypoint {
+    const START: Self = Self::Red;
+
     const fn distance_to(self, other: Self) -> usize {
-        let len = Self::VARIANTS.len();
-        (other as usize + len - self as usize - 1) % len + 1
+        const COUNT: usize = 6;
+        (other as usize + COUNT - self as usize - 1) % COUNT + 1
     }
 }
 
 impl TryFrom<char> for Waypoint {
     type Error = ParseError;
     fn try_from(ch: char) -> Result<Self, Self::Error> {
-        Self::from_str(&ch.to_string())
-            .map_err(|source| ParseError::InvalidColorChar { ch, source })
+        match ch {
+            'r' => Ok(Self::Red),
+            'o' => Ok(Self::Orange),
+            'y' => Ok(Self::Yellow),
+            'g' => Ok(Self::Green),
+            'b' => Ok(Self::Blue),
+            'v' => Ok(Self::Violet),
+            _ => Err(ParseError::InvalidColorChar { ch }),
+        }
     }
 }
 
-#[derive(Debug, Clone, Default)]
-struct Program {
-    program: Vec<Waypoint>,
-    current: Waypoint,
-}
+#[derive(Debug, Clone)]
+struct Program(Vec<Waypoint>);
 
 impl Program {
-    fn walk(&mut self) -> usize {
-        let current = self.current;
-        self.program
-            .sort_unstable_by_key(|&waypoint| Reverse(current.distance_to(waypoint)));
-        self.program.iter().fold(0, |distance, &next_waypoint| {
-            let step = self.current.distance_to(next_waypoint);
-            self.current = next_waypoint;
-            distance + step
-        })
+    fn maximize(&mut self) {
+        self.0
+            .sort_unstable_by_key(|&waypoint| Reverse(Waypoint::START.distance_to(waypoint)));
+    }
+
+    fn total_distance(&self) -> usize {
+        std::iter::once(Waypoint::START)
+            .chain(self.0.iter().copied())
+            .tuple_windows()
+            .map(|(from, to)| from.distance_to(to))
+            .sum()
     }
 }
 
 impl FromStr for Program {
     type Err = ParseError;
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let program = s
-            .trim()
-            .chars()
-            .map(Waypoint::try_from)
-            .collect::<Result<Vec<_>, _>>()?;
-        Ok(Self {
-            program,
-            ..Default::default()
-        })
+        Ok(Self(
+            s.trim()
+                .chars()
+                .map(Waypoint::try_from)
+                .collect::<Result<Vec<_>, _>>()?,
+        ))
     }
 }
 
 #[tracing::instrument(skip(input))]
 pub fn process(input: &str) -> miette::Result<usize> {
     let mut program = Program::from_str(input)?;
-    Ok(program.walk())
+    program.maximize();
+    Ok(program.total_distance())
 }
 
 #[cfg(test)]
