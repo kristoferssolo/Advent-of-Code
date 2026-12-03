@@ -1,0 +1,17 @@
+#[tracing::instrument(skip(input))]
+pub fn process(input: &str) -> miette::Result<usize> {
+    todo!("day xx - part 1");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use claims::assert_ok_eq;
+    use rstest::rstest;
+
+    #[rstest]
+    #[case("", 0)]
+    fn test_process(#[case] input: &str, #[case] expected: usize) {
+        assert_ok_eq!(process(input), expected);
+    }
+}
