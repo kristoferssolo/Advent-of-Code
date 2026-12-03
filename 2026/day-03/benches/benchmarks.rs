@@ -1,4 +1,4 @@
-use day_03::{part1, part2};
+use day_03::{fast, part1, part2};
 
 fn main() {
     divan::main();
@@ -10,6 +10,16 @@ fn part1() {
 }
 
 #[divan::bench]
+fn part1_fast() {
+    fast::part1(divan::black_box(include_str!("../input1.txt"))).unwrap();
+}
+
+#[divan::bench]
 fn part2() {
     part2::process(divan::black_box(include_str!("../input2.txt"))).unwrap();
+}
+
+#[divan::bench]
+fn part2_fast() {
+    fast::part2(divan::black_box(include_str!("../input2.txt"))).unwrap();
 }
