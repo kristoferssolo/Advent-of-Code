@@ -5,9 +5,11 @@ use miette::Diagnostic;
 use thiserror::Error;
 
 #[derive(Debug, Error, Diagnostic)]
-#[expect(
-    dead_code,
-    clippy::empty_enums,
-    reason = "add variants as the day's parser needs them"
-)]
-pub(crate) enum ParseError {}
+pub(crate) enum ParseError {
+    #[error("incalid button {token:?}")]
+    InvalidButton { token: String },
+    #[error("missing '[' prefix")]
+    MissingPrefix,
+    #[error("missing ']' suffix")]
+    MissingSuffix,
+}
