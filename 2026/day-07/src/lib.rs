@@ -5,9 +5,27 @@ use miette::Diagnostic;
 use thiserror::Error;
 
 #[derive(Debug, Error, Diagnostic)]
-#[expect(
-    dead_code,
-    clippy::empty_enums,
-    reason = "add variants as the day's parser needs them"
-)]
-pub(crate) enum ParseError {}
+pub enum Error {
+    #[error(transparent)]
+    #[diagnostic(transparent)]
+    Parse(#[from] ParseError),
+    #[error(transparent)]
+    #[diagnostic(transparent)]
+    Resolve(#[from] ResolveError),
+}
+
+#[derive(Debug, Error, Diagnostic)]
+pub enum ParseError {
+    #[error("unrecognized line {line:?}")]
+    InvalidLine { line: String },
+    #[error("invalid coordinates {token:?}")]
+    InvalidCoords { token: String },
+}
+
+#[derive(Debug, Error, Diagnostic)]
+pub enum ResolveError {
+    #[error("unknown location {name:?}")]
+    UnknownLocation { name: String },
+    #[error("cycle through location {name:?}")]
+    Cycle { name: String },
+}
