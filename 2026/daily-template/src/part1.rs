@@ -1,5 +1,7 @@
+use crate::Error;
+
 #[tracing::instrument(skip(input))]
-pub fn process(input: &str) -> miette::Result<usize> {
+pub fn process(_input: &str) -> Result<usize, Error> {
     todo!("day xx - part 1");
 }
 
