@@ -1,13 +1,10 @@
-use crate::{Error, ParseError, ResolveError};
-use std::{collections::HashMap, fmt::Display, ops::Add, str::FromStr};
+use crate::{
+    Error, ParseError, ResolveError,
+    location::{Coords, Name, Rule, parse_lines},
+};
+use std::{collections::HashMap, ops::Add};
 
 const TARGET: Name<'static> = Name("SHOVEL");
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-struct Coords {
-    x: i64,
-    y: i64,
-}
 
 impl Coords {
     const fn midpoint(self, other: Self) -> Self {
@@ -25,58 +22,6 @@ impl Add for Coords {
             x: self.x + rhs.x,
             y: self.y + rhs.y,
         }
-    }
-}
-
-impl Display for Coords {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{},{}", self.x, self.y)
-    }
-}
-
-impl FromStr for Coords {
-    type Err = ParseError;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let invalid = || ParseError::InvalidCoords {
-            token: s.to_owned(),
-        };
-        let (x, y) = s.split_once(',').ok_or_else(invalid)?;
-        Ok(Self {
-            x: x.parse().map_err(|_| invalid())?,
-            y: y.parse().map_err(|_| invalid())?,
-        })
-    }
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-struct Name<'a>(&'a str);
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum Rule<'a> {
-    At(Coords),
-    Offset { from: Name<'a>, delta: Coords },
-    Between(Name<'a>, Name<'a>),
-}
-
-impl<'a> TryFrom<&'a str> for Rule<'a> {
-    type Error = ParseError;
-    fn try_from(s: &'a str) -> Result<Self, Self::Error> {
-        if let Some(coords) = s.strip_prefix("at ") {
-            return Ok(Self::At(coords.parse()?));
-        }
-        if let Some((a, b)) = s
-            .strip_prefix("between ")
-            .and_then(|rest| rest.split_once(" and "))
-        {
-            return Ok(Self::Between(Name(a), Name(b)));
-        }
-        let (delta, from) = s
-            .split_once(" from ")
-            .ok_or_else(|| ParseError::InvalidLine { line: s.to_owned() })?;
-        Ok(Self::Offset {
-            from: Name(from),
-            delta: delta.parse()?,
-        })
     }
 }
 
@@ -121,20 +66,8 @@ impl<'a> Map<'a> {
 
 impl<'a> TryFrom<&'a str> for Map<'a> {
     type Error = ParseError;
-    fn try_from(lines: &'a str) -> Result<Self, Self::Error> {
-        lines
-            .trim()
-            .lines()
-            .map(|line| {
-                let (name, rule) =
-                    line.split_once(" is ")
-                        .ok_or_else(|| ParseError::InvalidLine {
-                            line: line.to_owned(),
-                        })?;
-                Ok((Name(name), Rule::try_from(rule)?))
-            })
-            .collect::<Result<_, _>>()
-            .map(Self)
+    fn try_from(input: &'a str) -> Result<Self, Self::Error> {
+        parse_lines(input).collect::<Result<_, _>>().map(Self)
     }
 }
 
@@ -148,17 +81,6 @@ mod tests {
     use super::*;
     use claims::{assert_err, assert_ok_eq};
     use rstest::rstest;
-
-    #[rstest]
-    #[case("at 10606,13707", Rule::At(Coords { x: 10606, y: 13707 }))]
-    #[case(
-        "+17,-161 from A",
-        Rule::Offset { from: Name("A"), delta: Coords { x: 17, y: -161 } }
-    )]
-    #[case("between F and C", Rule::Between(Name("F"), Name("C")))]
-    fn test_rule(#[case] input: &str, #[case] expected: Rule) {
-        assert_ok_eq!(Rule::try_from(input), expected);
-    }
 
     #[rstest]
     #[case("SHOVEL is between A and B\nA is at 0,0")]

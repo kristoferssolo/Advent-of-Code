@@ -1,79 +1,10 @@
-use crate::{Error, ParseError, SolveError};
-use std::{collections::HashMap, fmt::Display, ops::Add, str::FromStr};
+use crate::{
+    Error, ParseError, SolveError,
+    location::{Coords, Name, Rule, parse_lines},
+};
+use std::collections::HashMap;
 
 const TARGET: Name<'static> = Name("X");
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-struct Coords {
-    x: i64,
-    y: i64,
-}
-
-impl Coords {
-    const ZERO: Self = Self { x: 0, y: 0 };
-}
-
-impl Add for Coords {
-    type Output = Self;
-    fn add(self, rhs: Self) -> Self::Output {
-        Self {
-            x: self.x + rhs.x,
-            y: self.y + rhs.y,
-        }
-    }
-}
-
-impl Display for Coords {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{},{}", self.x, self.y)
-    }
-}
-
-impl FromStr for Coords {
-    type Err = ParseError;
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let invalid = || ParseError::InvalidCoords {
-            token: s.to_owned(),
-        };
-        let (x, y) = s.split_once(',').ok_or_else(invalid)?;
-        Ok(Self {
-            x: x.parse().map_err(|_| invalid())?,
-            y: y.parse().map_err(|_| invalid())?,
-        })
-    }
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-struct Name<'a>(&'a str);
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum Rule<'a> {
-    At(Coords),
-    Offset { from: Name<'a>, delta: Coords },
-    Between(Name<'a>, Name<'a>),
-}
-
-impl<'a> TryFrom<&'a str> for Rule<'a> {
-    type Error = ParseError;
-    fn try_from(s: &'a str) -> Result<Self, Self::Error> {
-        if let Some(coords) = s.strip_prefix("at ") {
-            return Ok(Self::At(coords.parse()?));
-        }
-        if let Some((a, b)) = s
-            .strip_prefix("between ")
-            .and_then(|rest| rest.split_once(" and "))
-        {
-            return Ok(Self::Between(Name(a), Name(b)));
-        }
-        let (delta, from) = s
-            .split_once(" from ")
-            .ok_or_else(|| ParseError::InvalidLine { line: s.to_owned() })?;
-        Ok(Self::Offset {
-            from: Name(from),
-            delta: delta.parse()?,
-        })
-    }
-}
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 struct Equation<'a> {
@@ -191,17 +122,8 @@ fn solve<'a>(equations: Vec<Equation<'a>>, target: Name<'a>) -> Result<Coords, S
 }
 
 fn parse(input: &str) -> Result<Vec<Equation<'_>>, ParseError> {
-    input
-        .trim()
-        .lines()
-        .map(|line| {
-            let (name, rule) = line
-                .split_once(" is ")
-                .ok_or_else(|| ParseError::InvalidLine {
-                    line: line.to_owned(),
-                })?;
-            Ok(Equation::new(Name(name), Rule::try_from(rule)?))
-        })
+    parse_lines(input)
+        .map(|line| line.map(|(name, rule)| Equation::new(name, rule)))
         .collect()
 }
 
