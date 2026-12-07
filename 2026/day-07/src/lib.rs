@@ -12,6 +12,9 @@ pub enum Error {
     #[error(transparent)]
     #[diagnostic(transparent)]
     Resolve(#[from] ResolveError),
+    #[error(transparent)]
+    #[diagnostic(transparent)]
+    Solve(#[from] SolveError),
 }
 
 #[derive(Debug, Error, Diagnostic)]
@@ -28,4 +31,14 @@ pub enum ResolveError {
     UnknownLocation { name: String },
     #[error("cycle through location {name:?}")]
     Cycle { name: String },
+}
+
+#[derive(Debug, Error, Diagnostic)]
+pub enum SolveError {
+    #[error("the location equations contradict each other")]
+    Inconsistent,
+    #[error("location {name:?} is not determined by the equations")]
+    Underdetermined { name: String },
+    #[error("location {name:?} is not at integer coordinates")]
+    NonInteger { name: String },
 }
