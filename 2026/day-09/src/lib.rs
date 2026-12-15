@@ -12,8 +12,7 @@ pub enum Error {
 }
 
 #[derive(Debug, Error, Diagnostic)]
-#[expect(
-    clippy::empty_enums,
-    reason = "add variants as the day's parser needs them"
-)]
-pub enum ParseError {}
+pub enum ParseError {
+    #[error("unknown tile {tile:?}")]
+    UnknownTile { tile: char },
+}
