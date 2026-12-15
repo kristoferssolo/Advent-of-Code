@@ -1,0 +1,151 @@
+use crate::ParseError;
+use std::str::FromStr;
+
+const UP: u8 = 0b0001;
+const RIGHT: u8 = 0b0010;
+const DOWN: u8 = 0b0100;
+const LEFT: u8 = 0b1000;
+const ALL: u8 = UP | RIGHT | DOWN | LEFT;
+
+pub type Position = (usize, usize);
+pub type Offset = (isize, isize);
+
+pub const SIDES: [(u8, Offset, u8); 4] = [
+    (UP, (-1, 0), DOWN),
+    (RIGHT, (0, 1), LEFT),
+    (DOWN, (1, 0), UP),
+    (LEFT, (0, -1), RIGHT),
+];
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Trace {
+    pub connected: u8,
+    pub blocked: u8,
+}
+
+impl Trace {
+    const fn new(connected: u8) -> Self {
+        Self {
+            connected,
+            blocked: 0,
+        }
+    }
+
+    const fn settle(&mut self) {
+        if self.connected.count_ones() == 2 {
+            self.blocked |= ALL ^ self.connected;
+        } else if self.blocked.count_ones() == 2 {
+            self.connected |= ALL ^ self.blocked;
+        }
+    }
+
+    pub const fn base_time(self) -> Option<usize> {
+        const VERTICAL: u8 = UP | DOWN;
+        const HORIZONTAL: u8 = LEFT | RIGHT;
+        const DOWN_RIGHT: u8 = DOWN | RIGHT;
+        const DOWN_LEFT: u8 = DOWN | LEFT;
+        const UP_RIGHT: u8 = UP | RIGHT;
+        const UP_LEFT: u8 = UP | LEFT;
+
+        match self.connected {
+            VERTICAL => Some(2),
+            HORIZONTAL => Some(3),
+            DOWN_RIGHT => Some(5),
+            DOWN_LEFT => Some(7),
+            UP_RIGHT => Some(11),
+            UP_LEFT => Some(13),
+            _ => None,
+        }
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct Board(pub Vec<Vec<Option<Trace>>>);
+
+impl Board {
+    pub fn tile(&self, (row, col): Position) -> Option<Trace> {
+        *self.0.get(row)?.get(col)?
+    }
+
+    fn neighbour(&self, row: usize, col: usize, offset: Offset) -> Option<Trace> {
+        self.tile(step((row, col), offset)?)
+    }
+
+    pub fn deduce(&mut self) {
+        let mut changed = true;
+        while changed {
+            changed = false;
+            for row in 0..self.0.len() {
+                for col in 0..self.0[row].len() {
+                    let Some(trace) = self.0[row][col] else {
+                        continue;
+                    };
+                    let updated = self.update(row, col, trace);
+
+                    if updated != trace {
+                        self.0[row][col] = Some(updated);
+                        changed = true;
+                    }
+                }
+            }
+        }
+    }
+
+    fn update(&self, row: usize, col: usize, mut trace: Trace) -> Trace {
+        for (side, offset, facing) in SIDES {
+            match self.neighbour(row, col, offset) {
+                Some(neighbour) if neighbour.connected & facing != 0 => trace.connected |= side,
+                Some(neighbour) if neighbour.blocked & facing == 0 => {}
+                _ => trace.blocked |= side,
+            }
+        }
+        trace.settle();
+        trace
+    }
+
+    pub fn print_time(&self) -> usize {
+        self.0
+            .iter()
+            .enumerate()
+            .flat_map(|(row, tiles)| {
+                tiles.iter().enumerate().filter_map(move |(col, tile)| {
+                    let base_time = (*tile)?.base_time()?;
+                    Some(base_time * (1 + row + 1000 * col))
+                })
+            })
+            .sum()
+    }
+}
+
+impl FromStr for Board {
+    type Err = ParseError;
+    fn from_str(input: &str) -> Result<Self, Self::Err> {
+        input
+            .lines()
+            .map(|line| line.chars().map(parse_line).collect())
+            .collect::<Result<_, _>>()
+            .map(Self)
+    }
+}
+
+pub fn step((row, col): Position, offset: Offset) -> Option<Position> {
+    Some((
+        row.checked_add_signed(offset.0)?,
+        col.checked_add_signed(offset.1)?,
+    ))
+}
+
+const fn parse_line(tile: char) -> Result<Option<Trace>, ParseError> {
+    let connected = match tile {
+        '#' => return Ok(None),
+        '.' => 0,
+        '|' => UP | DOWN,
+        '-' => LEFT | RIGHT,
+        'F' => DOWN | RIGHT,
+        '7' => DOWN | LEFT,
+        'L' => UP | RIGHT,
+        'J' => UP | LEFT,
+        _ => return Err(ParseError::UnknownTile { tile }),
+    };
+    Ok(Some(Trace::new(connected)))
+}
