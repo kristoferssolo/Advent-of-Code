@@ -2,6 +2,7 @@ pub mod part1;
 pub mod part2;
 
 use miette::Diagnostic;
+use std::num::ParseIntError;
 use thiserror::Error;
 
 #[derive(Debug, Error, Diagnostic)]
@@ -12,8 +13,11 @@ pub enum Error {
 }
 
 #[derive(Debug, Error, Diagnostic)]
-#[expect(
-    clippy::empty_enums,
-    reason = "add variants as the day's parser needs them"
-)]
-pub enum ParseError {}
+pub enum ParseError {
+    #[error("expected a line starting with {label:?}")]
+    MissingField { label: &'static str },
+    #[error("seed {seed:?} needs at least two letters")]
+    SeedTooShort { seed: String },
+    #[error("invalid number")]
+    InvalidNumber(#[from] ParseIntError),
+}
