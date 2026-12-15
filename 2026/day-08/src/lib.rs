@@ -1,7 +1,9 @@
 pub mod part1;
 pub mod part2;
+mod password;
 
 use miette::Diagnostic;
+pub use password::Password;
 use std::num::ParseIntError;
 use thiserror::Error;
 
