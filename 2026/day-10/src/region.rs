@@ -1,5 +1,8 @@
 use crate::ParseError;
-use std::str::FromStr;
+use std::{
+    collections::{HashMap, VecDeque, hash_map::Entry},
+    str::FromStr,
+};
 
 pub type Position = (usize, usize);
 
@@ -35,13 +38,44 @@ impl Region {
     }
 
     pub fn robots(&self) -> impl Iterator<Item = Position> {
-        self.0.iter().enumerate().flat_map(|(row, tiles)| {
+        self.positions(Tile::Robot)
+    }
+
+    pub fn positions(&self, wanted: Tile) -> impl Iterator<Item = Position> {
+        self.0.iter().enumerate().flat_map(move |(row, tiles)| {
             tiles
                 .iter()
                 .enumerate()
-                .filter(|(_, tile)| **tile == Tile::Robot)
+                .filter(move |(_, tile)| **tile == wanted)
                 .map(move |(col, _)| (row, col))
         })
+    }
+
+    pub fn open_neighbour(&self, position: Position, offset: (isize, isize)) -> Option<Position> {
+        let next = step(position, offset)?;
+        (self.tile(next)? != Tile::Crystal).then_some(next)
+    }
+
+    pub fn shelter_distances(&self) -> HashMap<Position, usize> {
+        let mut distances = self
+            .positions(Tile::Shelter)
+            .map(|shelter| (shelter, 0))
+            .collect::<HashMap<_, _>>();
+        let mut queue = distances.keys().copied().collect::<VecDeque<_>>();
+
+        while let Some(position) = queue.pop_front() {
+            let distance = distances[&position] + 1;
+            for offset in OFFSETS {
+                let Some(next) = self.open_neighbour(position, offset) else {
+                    continue;
+                };
+                if let Entry::Vacant(entry) = distances.entry(next) {
+                    entry.insert(distance);
+                    queue.push_back(next);
+                }
+            }
+        }
+        distances
     }
 }
 

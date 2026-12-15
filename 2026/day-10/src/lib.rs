@@ -25,4 +25,6 @@ pub enum ParseError {
 pub enum SolveError {
     #[error("the robot at row {row}, column {col} cannot reach a shelter")]
     NoShelter { row: usize, col: usize },
+    #[error("no instruction sequence shelters every robot at once")]
+    NoSequence,
 }
