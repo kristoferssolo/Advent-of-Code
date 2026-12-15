@@ -1,5 +1,6 @@
 pub mod part1;
 pub mod part2;
+mod region;
 
 use miette::Diagnostic;
 use thiserror::Error;
@@ -9,11 +10,19 @@ pub enum Error {
     #[error(transparent)]
     #[diagnostic(transparent)]
     Parse(#[from] ParseError),
+    #[error(transparent)]
+    #[diagnostic(transparent)]
+    Solve(#[from] SolveError),
 }
 
 #[derive(Debug, Error, Diagnostic)]
-#[expect(
-    clippy::empty_enums,
-    reason = "add variants as the day's parser needs them"
-)]
-pub enum ParseError {}
+pub enum ParseError {
+    #[error("unknown tile {tile:?}")]
+    UnknownTile { tile: char },
+}
+
+#[derive(Debug, Error, Diagnostic)]
+pub enum SolveError {
+    #[error("the robot at row {row}, column {col} cannot reach a shelter")]
+    NoShelter { row: usize, col: usize },
+}
