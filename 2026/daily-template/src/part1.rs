@@ -1,6 +1,6 @@
 use crate::Error;
 
-#[tracing::instrument(skip(input))]
+#[tracing::instrument(skip(_input))]
 pub fn process(_input: &str) -> Result<usize, Error> {
     todo!("day xx - part 1");
 }
