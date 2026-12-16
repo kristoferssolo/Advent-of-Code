@@ -1,0 +1,224 @@
+
+running 2 tests
+ii
+test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+day_01_bench  fastest       │ slowest       │ median        │ mean          │ samples │ iters
+├─ part1      22.04 µs      │ 43.66 µs      │ 24.41 µs      │ 24.37 µs      │ 100     │ 100
+╰─ part2      21.08 µs      │ 30.08 µs      │ 23.37 µs      │ 23.38 µs      │ 100     │ 100
+
+
+running 18 tests
+iiiiiiiiiiiiiiiiii
+test result: ok. 0 passed; 0 failed; 18 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+day_02_bench  fastest       │ slowest       │ median        │ mean          │ samples │ iters
+├─ part1      1.374 µs      │ 27.29 µs      │ 1.457 µs      │ 1.872 µs      │ 100     │ 100
+╰─ part2      3.415 µs      │ 257.2 µs      │ 3.499 µs      │ 6.229 µs      │ 100     │ 100
+
+
+running 27 tests
+iiiiiiiiiiiiiiiiiiiiiiiiiii
+test result: ok. 0 passed; 0 failed; 27 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+day_03_bench   fastest       │ slowest       │ median        │ mean          │ samples │ iters
+├─ part1       112.6 µs      │ 332.5 µs      │ 118 µs        │ 123.3 µs      │ 100     │ 100
+├─ part1_fast  33.83 µs      │ 72.74 µs      │ 34.83 µs      │ 35.96 µs      │ 100     │ 100
+├─ part2       3.483 ms      │ 4.369 ms      │ 3.697 ms      │ 3.732 ms      │ 100     │ 100
+╰─ part2_fast  713.6 µs      │ 1.051 ms      │ 765.6 µs      │ 789.7 µs      │ 100     │ 100
+
+
+running 8 tests
+iiiiiiii
+test result: ok. 0 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+day_04_bench  fastest       │ slowest       │ median        │ mean          │ samples │ iters
+├─ part1      211.4 µs      │ 595.9 µs      │ 222.2 µs      │ 231.6 µs      │ 100     │ 100
+╰─ part2      745.2 µs      │ 931.2 µs      │ 798.2 µs      │ 799.6 µs      │ 100     │ 100
+
+
+running 18 tests
+iiiiiiiiiiiiiiiiii
+test result: ok. 0 passed; 0 failed; 18 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+day_05_bench  fastest       │ slowest       │ median        │ mean          │ samples │ iters
+├─ part1      6.79 µs       │ 194.2 µs      │ 7.124 µs      │ 9.487 µs      │ 100     │ 100
+╰─ part2      1.376 ms      │ 2.4 ms        │ 1.417 ms      │ 1.47 ms       │ 100     │ 100
+
+
+running 4 tests
+iiii
+test result: ok. 0 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+day_06_bench  fastest       │ slowest       │ median        │ mean          │ samples │ iters
+├─ part1      91.2 µs       │ 468.8 µs      │ 94.89 µs      │ 105 µs        │ 100     │ 100
+╰─ part2      121.7 µs      │ 206.7 µs      │ 131.3 µs      │ 133.3 µs      │ 100     │ 100
+
+
+running 11 tests
+iiiiiiiiiii
+test result: ok. 0 passed; 0 failed; 11 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+day_07_bench  fastest       │ slowest       │ median        │ mean          │ samples │ iters
+├─ part1      72.91 µs      │ 284.1 µs      │ 81.6 µs       │ 89.56 µs      │ 100     │ 100
+╰─ part2      4.873 ms      │ 6.019 ms      │ 5.149 ms      │ 5.178 ms      │ 100     │ 100
+
+
+running 2 tests
+ii
+test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+day_08_bench  fastest       │ slowest       │ median        │ mean          │ samples │ iters
+├─ part1      332.6 ns      │ 12.62 µs      │ 374.6 ns      │ 585.9 ns      │ 100     │ 100
+╰─ part2      864.1 ns      │ 1.223 µs      │ 885 ns        │ 890.6 ns      │ 100     │ 800
+
+
+running 6 tests
+iiiiii
+test result: ok. 0 passed; 0 failed; 6 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+day_09_bench  fastest       │ slowest       │ median        │ mean          │ samples │ iters
+├─ part1      1.378 ms      │ 2.168 ms      │ 1.507 ms      │ 1.547 ms      │ 100     │ 100
+╰─ part2      4.237 ms      │ 5.995 ms      │ 4.822 ms      │ 4.843 ms      │ 100     │ 100
+
+
+running 2 tests
+ii
+test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+day_10_bench  fastest       │ slowest       │ median        │ mean          │ samples │ iters
+├─ part1      176.6 µs      │ 431.5 µs      │ 195.7 µs      │ 202.4 µs      │ 100     │ 100
+╰─ part2      196.4 ms      │ 228.5 ms      │ 202.3 ms      │ 204.8 ms      │ 100     │ 100
+
+
+running 2 tests
+ii
+test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+day_11_bench  fastest       │ slowest       │ median        │ mean          │ samples │ iters
+├─ part1      351.2 µs      │ 674.9 µs      │ 391.7 µs      │ 398.9 µs      │ 100     │ 100
+╰─ part2      5.751 ms      │ 6.343 ms      │ 6.004 ms      │ 6 ms          │ 100     │ 100
+
+
+running 1 test
+i
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+day_12_bench  fastest       │ slowest       │ median        │ mean          │ samples │ iters
+╰─ part1      82.71 ms      │ 100.4 ms      │ 83.47 ms      │ 84.17 ms      │ 100     │ 100
+

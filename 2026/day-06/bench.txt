@@ -1,0 +1,4 @@
+day_06_bench  fastest       │ slowest       │ median        │ mean          │ samples │ iters
+├─ part1      108.2 µs      │ 253.6 µs      │ 115 µs        │ 121.2 µs      │ 100     │ 100
+╰─ part2      108.7 µs      │ 188.4 µs      │ 113.1 µs      │ 116.6 µs      │ 100     │ 100
+
