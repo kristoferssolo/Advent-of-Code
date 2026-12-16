@@ -1,5 +1,6 @@
 pub mod part1;
 pub mod part2;
+mod software;
 
 use miette::Diagnostic;
 use thiserror::Error;
@@ -12,8 +13,7 @@ pub enum Error {
 }
 
 #[derive(Debug, Error, Diagnostic)]
-#[expect(
-    clippy::empty_enums,
-    reason = "add variants as the day's parser needs them"
-)]
-pub enum ParseError {}
+pub enum ParseError {
+    #[error("invalid instruction {line:?}: {reason}")]
+    Instruction { line: String, reason: String },
+}

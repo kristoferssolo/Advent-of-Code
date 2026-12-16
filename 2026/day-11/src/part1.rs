@@ -1,8 +1,11 @@
-use crate::Error;
+use crate::{Error, software::Software};
+use std::str::FromStr;
 
-#[tracing::instrument(skip(_input))]
-pub fn process(_input: &str) -> Result<usize, Error> {
-    todo!("day xx - part 1");
+const PI: i64 = 2026;
+
+#[tracing::instrument(skip(input))]
+pub fn process(input: &str) -> Result<i64, Error> {
+    Ok(Software::from_str(input)?.locate(PI))
 }
 
 #[cfg(test)]
@@ -12,8 +15,22 @@ mod tests {
     use rstest::rstest;
 
     #[rstest]
-    #[case("", 0)]
-    fn test_process(#[case] input: &str, #[case] expected: usize) {
+    #[case(
+        "acc = acc + 48 if acc < 460
+acc = 1538 - acc
+acc = 2109 - acc if acc > 1055
+acc = acc + 513
+acc = acc + -8 if acc > 1554
+acc = 3937 - acc
+acc = 4773 - acc if acc > 2385
+acc = acc + 1 if acc > 2380
+acc = 4765 - acc if acc < 2382
+acc = acc + -1 if acc < 2384
+acc = 4769 - acc if acc < 2385
+acc = acc + -359",
+        3545
+    )]
+    fn test_process(#[case] input: &str, #[case] expected: i64) {
         assert_ok_eq!(process(input), expected);
     }
 }

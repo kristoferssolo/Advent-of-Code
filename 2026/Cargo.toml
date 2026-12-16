@@ -9,7 +9,7 @@ clap = { version = "4.6", features = ["derive"] }
 divan = "0.1"
 dotenvy = "0.15"
 glam = "0.34"
-itertools = "0.15"
+itertools = "0.16"
 miette = { version = "7.6", features = ["fancy"] }
 nom = "8.0"
 nom_locate = "5.0"
@@ -22,6 +22,7 @@ test-log = { version = "0.2", features = ["trace"], default-features = false }
 thiserror = "2.0"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["fmt", "env-filter"] }
+unsynn = "0.3"
 
 [workspace.lints.cargo]
 # Workspace dependencies and the daily template's dependencies are a shared
