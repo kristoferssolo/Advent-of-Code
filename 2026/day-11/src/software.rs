@@ -1,3 +1,8 @@
+#![expect(
+    clippy::result_large_err,
+    reason = "unsynn! generates code that returns the large unsynn::Error by value"
+)]
+
 use crate::ParseError;
 use itertools::Itertools;
 use std::{ops::RangeInclusive, str::FromStr};
@@ -75,7 +80,7 @@ impl Instruction {
             return ran.collect();
         };
         let (met, unmet) = condition.second.split();
-        let skipped = ranges.iter().filter_map(|range| overlap(&range, &unmet));
+        let skipped = ranges.iter().filter_map(|range| overlap(range, &unmet));
 
         ran.filter_map(|range| overlap(&range, &met))
             .chain(skipped)
