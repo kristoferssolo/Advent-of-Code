@@ -462,6 +462,7 @@ dependencies = [
  "miette",
  "nom",
  "rstest",
+ "rustc-hash",
  "test-log",
  "thiserror",
  "tracing",
